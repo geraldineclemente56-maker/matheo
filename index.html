@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Matheo ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --verde: #10251c;
+  --verde2: #19372a;
+  --rojo: #702c32;
+  --dorado: #c9a45e;
+  --crema: #f5e8c9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--crema);
+  font-family: 'Montserrat', sans-serif;
+  background:
+    radial-gradient(ellipse at top, #254333 0%, transparent 55%),
+    linear-gradient(135deg, #07150f, #142b20 55%, #091710);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.luces {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 34px,
+    #c9a45e 35px 39px,
+    transparent 40px 67px
+  );
+  opacity: .55;
+}
+
+header { padding: 65px 20px 25px; }
+
+h1 {
+  color: var(--dorado);
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 9vw, 90px);
+  font-weight: 400;
+  margin: 10px 0;
+}
+
+.subtitulo {
+  font-family: Georgia, serif;
+  color: #d7bd88;
+  font-size: 19px;
+  margin: 15px 0 30px;
+}
+
+.corazones {
+  color: #b75b65;
+  font-size: 23px;
+  letter-spacing: 8px;
+  margin: 25px;
+}
+
+.intro {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 0 20px;
+  line-height: 1.9;
+  color: #e2d4b9;
+  font-size: 15px;
+}
+
+.music-button, .main-button {
+  border: 1px solid var(--dorado);
+  background: var(--dorado);
+  color: #15271e;
+  border-radius: 40px;
+  padding: 17px 28px;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+  margin: 12px;
+}
+
+.music-button:hover, .main-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #0005;
+}
+
+.music-note {
+  font-size: 12px;
+  color: #c7a875;
+  margin-top: 3px;
+}
+
+.calendar {
+  max-width: 950px;
+  margin: 45px auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.door {
+  min-height: 125px;
+  border: 1px solid #b99a5b;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #74323a, #482128);
+  color: #f4dfb5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 5px 15px #0003;
+  position: relative;
+  overflow: hidden;
+}
+
+.door:hover:not(.locked) {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #0005;
+}
+
+.door-number {
+  font-family: Georgia, serif;
+  font-size: 35px;
+  color: #f5d99f;
+}
+
+.door-icon { font-size: 23px; }
+
+.door.locked {
+  filter: brightness(.55);
+  cursor: not-allowed;
+}
+
+.door.opened {
+  background: linear-gradient(145deg, #31543c, #1a3628);
+  border-color: #c9a45e;
+}
+
+.door.special {
+  background: linear-gradient(145deg, #a17a39, #67451e);
+}
+
+footer {
+  color: #c9b58e;
+  padding: 30px 20px 55px;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: #000b;
+  padding: 20px;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  background: linear-gradient(145deg, #19372a, #0b1d14);
+  border: 1px solid var(--dorado);
+  border-radius: 20px;
+  padding: 35px 25px;
+  box-shadow: 0 15px 50px #0008;
+  animation: aparecer .35s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(.93); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal h2 {
+  color: var(--dorado);
+  font-family: 'Great Vibes', cursive;
+  font-size: 45px;
+  font-weight: 400;
+  margin: 5px 0 15px;
+}
+
+.modal p {
+  line-height: 1.9;
+  color: #f1e4c8;
+  white-space: pre-line;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  border: 0;
+  color: #f5dfb0;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.gift-image {
+  max-width: 100%;
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 15px 0;
+  border: 1px solid #c9a45e;
+}
+
+.gift-video {
+  width: 100%;
+  max-height: 350px;
+  background: #000;
+  border: 1px solid var(--dorado);
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.youtube-button {
+  display: inline-block;
+  margin: 18px auto;
+  padding: 15px 24px;
+  border-radius: 30px;
+  background: var(--dorado);
+  color: #15271e;
+  text-decoration: none;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.youtube-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #0005;
+}
+
+.coupon {
+  border: 2px dashed var(--dorado);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  background: #ffffff0a;
+}
+
+.coupon h3 {
+  color: #e6c27e;
+  font-family: Georgia, serif;
+}
+
+.coupon button {
+  border: 0;
+  background: var(--dorado);
+  color: #15271e;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.coupon button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.video-modal {
+  z-index: 50;
+  background: rgba(0, 0, 0, .94);
+}
+
+.video-content {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  color: var(--crema);
+  position: relative;
+}
+
+.video-content h2 {
+  color: var(--dorado);
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(38px, 7vw, 60px);
+  font-weight: 400;
+}
+
+.video-content video {
+  width: 100%;
+  max-height: 65vh;
+  background: #000;
+  border-radius: 15px;
+  border: 2px solid var(--dorado);
+}
+
+.video-content p {
+  color: #e7d7b8;
+  line-height: 1.8;
+}
+
+.video-content .close-video {
+  background: var(--dorado);
+  color: #17271d;
+  border: 0;
+  padding: 13px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: #fff;
+  pointer-events: none;
+  z-index: 1;
+  animation: caer linear forwards;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(110vh);
+    opacity: .1;
+  }
+}
+
+@media(max-width: 650px) {
+  .calendar {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .door { min-height: 105px; }
+  .door-number { font-size: 29px; }
+  header { padding-top: 55px; }
+}
+
+@media(max-width: 380px) {
+  .calendar { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="luces"></div>
+
+<header>
+  <h1>Para Matheo</h1>
+  <div class="subtitulo">25 días de Navidad, 25 razones para sonreír</div>
+  <div class="corazones">♥ ❄ ♥</div>
+
+  <p class="intro">
+    Preparé algo especial para vos. Cada día hay una pequeña sorpresa,
+    un recuerdo o una razón para recordarte lo mucho que te quiero.
+    Abrí una puerta por día... y guardá cada regalo en tu corazón.
+  </p>
+
+  <button class="music-button" id="musicButton" onclick="toggleMusic()">
+    ♪ Escuchar Last Christmas
+  </button>
+
+  <div class="music-note">
+    Una canción para acompañar nuestro diciembre.
+  </div>
+</header>
+
+<main>
+  <div class="calendar" id="calendar"></div>
+</main>
+
+<footer>
+  Hecho con mucho amor, para vos. ♥
+  <br><br>
+  Nuestra pequeña Navidad juntos.
+</footer>
+
+<!-- CANCIÓN -->
+<audio id="music" loop preload="auto">
+  <source src="last-christmas.mp3" type="audio/mpeg">
+</audio>
+
+<!-- VENTANA DE REGALOS -->
+<div class="modal" id="giftModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeGift()">×</button>
+    <div id="giftContent"></div>
+  </div>
+</div>
+
+
+<script>
+
+// CAMBIÁ A true PARA PROBAR LOS 25 DÍAS.
+// ANTES DE COMPARTIRLO CON MATHEO, DEJALO EN false.
+const MODO_PRUEBA = false;
+
+// RENOVAR CUPÓN DEL DÍA 7 UNA SOLA VEZ
+localStorage.removeItem("matheoRedeemed7");
+
+// REGALOS DE LOS 25 DÍAS
+const regalos = [
+  {
+    titulo: "Día 1 🎄",
+    mensaje: "Empieza diciembre, espero que este sea un gran mes para nosotros. ❤️"
+  },
+  {
+    titulo: "Día 2 💌",
+    mensaje: "Sos el mejor novio del mundo, nunca cambies, seguí siendo como sos."
+  },
+  {
+    titulo: "Día 3 ✨",
+    mensaje: "Una de mis cosas favoritas es compartir momentos con vos, incluso hacer los planes más simples."
+  },
+  {
+    titulo: "Día 4 📸",
+    mensaje: "Un recuerdo nuestro que quiero guardar siempre.",
+    imagen: "fotos/foto1.jpg"
+  },
+  {
+    titulo: "Día 5 🎟️",
+    cupon: "Cita romántica",
+    descripcion: "Vale por una cita especial, preparada con mucho amor por mí."
+  },
+  {
+    titulo: "Día 6 ❤️",
+    mensaje: "Gracias por cada abrazo, cada risa y cada momento que compartimos, te amo gordo.",
+    imagen: "fotos/foto5.jpg"
+  },
+  {
+    titulo: "Día 7 💋",
+    cupon: "Besos ilimitados",
+    descripcion: "Canjeable por todos los besos que quieras. Sin límite (válido solo por este mes, ojo)."
+  },
+  {
+    titulo: "Día 8 🥰",
+    mensaje: "Me encanta cuando me hacés reír sin siquiera darte cuenta, o los momentos donde me imitás, son de mis cosas favoritas."
+  },
+  {
+    titulo: "Día 9 📷",
+    mensaje: "Otra foto para recordar lo lindo que es tener recuerdos juntos.",
+    imagen: "fotos/foto2.jpg"
+  },
+  {
+    titulo: "Día 10 🎬",
+    cupon: "Noche de películas",
+    descripcion: "Vos elegís la película y yo pongo los abrazos y algo rico para comer."
+  },
+  {
+    titulo: "Día 11 💗",
+    mensaje: "No necesitamos hacer algo extraordinario para pasarla bien. Con vos, hacer hasta lo más simple también es especial.",
+    imagen: "fotos/foto6.jpg"
+  },
+  {
+    titulo: "Día 12 ⭐",
+    mensaje: "Sos una persona muy importante para mí. Nunca te olvides de eso."
+  },
+  {
+    titulo: "Día 13 📸",
+    mensaje: "Un pedacito de nosotros que quiero volver a mirar muchas veces.",
+    imagen: "fotos/foto3.jpg"
+  },
+  {
+    titulo: "Día 14 🧸",
+    mensaje: "Hoy te regalo un abrazo enorme, de esos que hacen que todo esté un poquito mejor."
+  },
+  {
+    titulo: "Día 15 💌",
+    mensaje: "Me gusta construir recuerdos con vos y pensar en todos los que todavía nos quedan por vivir. Hoy que cumplimos 1 año y un mes quiero decirte que sos el mejor novio del mundo mundial. Nunca te olvides de eso. Amo que siempre, pero siempre, estés para mí. Te amo muchísimo. <3",
+    video: "fotos/video-dia15.mp4"
+  },
+  {
+    titulo: "Día 16 🌙",
+    mensaje: "Ojalá tengamos muchas noches más de charlas, risas y momentos juntos."
+  },
+  {
+    titulo: "Día 17 💆",
+    cupon: "Día de mimos",
+    descripcion: "Un día entero para consentirte, abrazarte y llenarte de beshitoshh."
+  },
+  {
+    titulo: "Día 18 📸",
+    mensaje: "Porque hay momentos que merecen quedarse para siempre.",
+    imagen: "fotos/foto4.jpg"
+  },
+  {
+    titulo: "Día 19 ❤️",
+    mensaje: "Gracias por ser parte de mi vida. Me hace ilusión todo lo que todavía nos falta por vivir."
+  },
+  {
+    titulo: "Día 20 🎁",
+    mensaje: "Este regalo no se envuelve: es mi promesa de seguir creando momentos lindos con vos.",
+    imagen: "fotos/foto7.jpg"
+  },
+  {
+    titulo: "Día 21 ✨",
+    mensaje: "Mi deseo para nosotros es que nunca nos falten motivos para reír juntos."
+  },
+  {
+    titulo: "Día 22 🎟️",
+    cupon: "Una salida sorpresa",
+    descripcion: "Vale por una salida especial. El destino será una sorpresa."
+  },
+  {
+    titulo: "Día 23 💞",
+    mensaje: "Si hay algo que quiero seguir haciendo, es sumar recuerdos a tu lado.",
+    imagen: "fotos/foto8.jpg"
+  },
+  {
+    titulo: "Día 24 🎄",
+    mensaje: "Mañana llega Navidad, y quería que sepas que uno de mis regalos favoritos es compartir mi tiempo con vos."
+  },
+  {
+    titulo: "Día 25 🎅",
+    final: true,
+    youtube: "https://youtu.be/5vm7-Zp3xLM?si=nCrYb_KQXeFPi1hl"
+  }
+];
+
+// CARTA FINAL
+const cartaFinal = `
+Mi amor:
+
+Llegó Navidad y quería hacerte algo distinto.
+Preparé este calendario con pequeños detalles porque
+quería que cada día tuvieras una razón para sonreír.
+
+Gracias por los momentos compartidos, por las risas,
+por los abrazos y por formar parte de mi vida.
+
+No sé qué nos espera más adelante, pero sí sé que
+quiero seguir creando muchísimos más recuerdos lindos con vos.
+
+Hoy tengo una última sorpresa:
+quiero invitarte a un picnic conmigo.
+Un ratito para nosotros, para disfrutar, hablar,
+reírnos y guardar otro recuerdo juntos.
+
+Espero que te guste todo lo que preparé, y te recuerde a algo...
+
+Te amo muchísimo. ❤️
+`;
+
+// CREAR LAS 25 PUERTAS
+function createCalendar() {
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  regalos.forEach((regalo, index) => {
+    const numero = index + 1;
+    const door = document.createElement("button");
+
+    door.className = "door";
+    door.type = "button";
+
+    if (regalo.final) door.classList.add("special");
+
+    const icon = regalo.final ? "🎅" :
+      regalo.cupon ? "🎟️" :
+      regalo.video ? "🎬" : "🎁";
+
+    door.innerHTML = `
+      <span class="door-number">${numero}</span>
+      <span class="door-icon">${icon}</span>
+      <span>${regalo.final ? "Navidad" : "Abrir"}</span>
+    `;
+
+    const abierto = localStorage.getItem("matheoOpened" + numero);
+    if (abierto) door.classList.add("opened");
+
+    const hoy = new Date();
+    const diaActual = hoy.getMonth() === 11 ? hoy.getDate() : 0;
+
+    if (!MODO_PRUEBA && numero > diaActual) {
+      door.classList.add("locked");
+      door.querySelector("span:last-child").textContent = "🔒";
+    }
+
+    door.addEventListener("click", () => {
+      if (!MODO_PRUEBA && numero > diaActual) {
+        alert("Todavía no llegó este día. ❤️");
+        return;
+      }
+
+      openGift(numero);
+    });
+
+    calendar.appendChild(door);
+  });
+}
+
+// ABRIR REGALO
+function openGift(numero) {
+  const regalo = regalos[numero - 1];
+  const content = document.getElementById("giftContent");
+
+  localStorage.setItem("matheoOpened" + numero, "true");
+
+  if (regalo.final) {
+
+    content.innerHTML = `
+      <h2>Feliz Navidad, mi amor ❤️</h2>
+
+      <p>${escapeHTML(cartaFinal)}</p>
+
+      <div class="coupon">
+        <h3>🎄 Nuestra última sorpresa</h3>
+        <p>Te invito a un picnic conmigo. ❤️</p>
+        <p>Una cita para disfrutar de nosotros y crear otro recuerdo.</p>
+      </div>
+
+      <h3 style="color:#e6c27e;">Un último recuerdo para nosotros ❤️</h3>
+
+      <a class="youtube-button" href="${regalo.youtube}" target="_blank" rel="noopener noreferrer">
+        ▶ Ver nuestro video en YouTube ❤️
+      </a>
+      <p>Se va a abrir YouTube para que podamos ver nuestro video. ❤️</p>
+
+      <p>Con todo mi amor. ❤️</p>
+    `;
+
+  } else if (regalo.cupon) {
+
+    const canjeado = localStorage.getItem("matheoRedeemed" + numero);
+
+    content.innerHTML = `
+      <h2>${regalo.titulo}</h2>
+
+      <div class="coupon">
+        <h3>🎟️ ${escapeHTML(regalo.cupon)}</h3>
+        <p>${escapeHTML(regalo.descripcion)}</p>
+        <p>Este cupón es un regalito especial para vos.</p>
+
+        <button id="redeemButton" onclick="redeemCoupon(${numero})"
+          ${canjeado ? "disabled" : ""}>
+          ${canjeado ? "Cupón canjeado ❤️" : "Canjear mi cupón"}
+        </button>
+      </div>
+    `;
+
+  } else {
+
+    content.innerHTML = `
+      <h2>${regalo.titulo}</h2>
+
+      <p>${escapeHTML(regalo.mensaje)}</p>
+
+      ${regalo.imagen ? `
+        <img class="gift-image"
+          src="${regalo.imagen}"
+          alt="Un recuerdo nuestro"
+          onerror="this.style.display='none'">
+      ` : ""}
+
+      ${regalo.video ? `
+        <video class="gift-video"
+          controls
+          playsinline
+          preload="metadata">
+          <source src="${regalo.video}" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+      ` : ""}
+
+      <p>Te quiero mucho. ❤️</p>
+    `;
+  }
+
+  document.getElementById("giftModal").classList.add("active");
+  createCalendar();
+}
+
+// CANJEAR CUPONES
+function redeemCoupon(numero) {
+  localStorage.setItem("matheoRedeemed" + numero, "true");
+
+  const button = document.getElementById("redeemButton");
+  button.textContent = "Cupón canjeado ❤️";
+  button.disabled = true;
+}
+
+// CERRAR REGALO
+function closeGift() {
+  const modal = document.getElementById("giftModal");
+  const video = modal.querySelector("video");
+
+  if (video) video.pause();
+
+  modal.classList.remove("active");
+}
+
+// ESCAPAR TEXTO
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+// BOTÓN PRINCIPAL: REPRODUCIR O PAUSAR LA CANCIÓN
+async function toggleMusic() {
+  const music = document.getElementById("music");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+    try {
+      await music.play();
+      button.textContent = "Ⅱ Pausar Last Christmas";
+    } catch (error) {
+      alert("No se pudo reproducir la canción. Revisá que last-christmas.mp3 esté en la misma carpeta que index.html.");
+    }
+  } else {
+    music.pause();
+    button.textContent = "♪ Escuchar Last Christmas";
+  }
+}
+
+// CERRAR MODALES TOCANDO AFUERA
+document.getElementById("giftModal").addEventListener("click", event => {
+  if (event.target.id === "giftModal") closeGift();
+});
+
+
+// NIEVE
+function createSnow() {
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.textContent = Math.random() > .5 ? "❄" : "✧";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 15) + "px";
+  snow.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(), 12000);
+}
+
+setInterval(createSnow, 450);
+
+// INICIAR
+createCalendar();
+
+</script>
+</body>
+</html>
